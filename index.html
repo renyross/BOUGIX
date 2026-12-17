@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOUGIE — Flamme Astrale</title>
+<link rel="preload" href="poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Poppins;src:url("poppins-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url("poppins-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--font:Poppins,Arial,sans-serif}
+
+*{box-sizing:border-box}body{margin:0;color:#29221e;font:15px var(--font)}button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;background:none;border:none;text-decoration:none;padding:0}button:hover,a:hover{opacity:.78}svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+aside,header,nav,.actions,.row,footer{display:flex;align-items:center;justify-content:space-between}
+aside{background:#191714;color:white;padding:10px 4%;font-size:13px}aside svg{width:18px;height:17px;margin-right:7px}
+.hero,.winter{position:relative;color:white;text-align:center;background:linear-gradient(#1b1009a8,transparent 36%,transparent 49%,#180a027d 85%,#160a046b),url(salon.jpg) center/cover;height:max(620px,50vw)}
+header{padding:18px 4% 14px;position:relative} .logo{font:25px/1 var(--font);letter-spacing:2px;display:inline-block;text-align:center}.logo small{display:block;font:12px var(--font);letter-spacing:6px;margin:5px -6px 0 0}
+form{position:absolute;left:29%;width:42%;background:#fffffff5;border-radius:32px;display:flex;align-items:center;padding:0 18px;color:#433d36;gap:12px}input{width:100%;height:44px;background:transparent;border:none;outline:none}form:focus-within{box-shadow:0 0 0 2px #c49964}form svg{width:20px}.actions{gap:25px}.actions button{position:relative}b{position:absolute;right:-9px;top:-7px;background:white;color:black;border-radius:20px;font:11px/17px var(--font);min-width:17px}b:empty{display:none}
+nav{justify-content:center;gap:4vw;padding:12px 0 18px;border-bottom:1px solid #ffffff47;text-shadow:0 1px 5px #321b0d;font-weight:500}nav button:hover{text-decoration:underline;text-underline-offset:6px}
+.copy{position:absolute;bottom:8%;width:100%;padding:0 18px;text-shadow:0 2px 12px #29100066}.tag{font-size:12px;letter-spacing:3px;font-weight:600}h1,.winter h2{font:normal clamp(44px,4.7vw,96px)/1.07 var(--font);margin:12px 0}.copy p{font-size:clamp(16px,1.35vw,24px);margin:0 0 24px}.cta,.dark{padding:15px 29px;background:white;color:#211b16;border-radius:4px;font-size:14px;font-weight:500}.dark{background:#28211d;color:white;width:100%;margin-top:12px}
+.arrow{position:absolute;top:50%;border:1px solid #ffffffaa;border-radius:50%;width:42px;height:42px;background:#23150720}.prev{left:3%}.next{right:3%}.dots{position:absolute;bottom:3%;width:100%}.dots button{height:8px;width:8px;border-radius:50%;background:#ffffff73;margin:0 5px}.dots .active{background:white}
+main{padding:48px 5% 70px}h2{font:normal clamp(30px,2.7vw,54px) var(--font);margin:0 0 24px}.row>button{text-decoration:underline;text-underline-offset:5px;margin-bottom:20px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}article{position:relative}article>button:first-child{text-align:left;width:100%}.photo{display:block;background:url(collection.jpg) 0 0/201% auto;aspect-ratio:1;margin-bottom:15px}.heart{position:absolute;top:12px;right:12px;background:white;border-radius:50%;width:36px;height:36px}.heart svg{width:20px}.liked svg{fill:#812f26;color:#812f26}strong{font-size:18px;font-weight:500}article p{color:#70645a;margin:5px 0 10px}.winter{height:max(450px,46vw);background-image:linear-gradient(transparent 25%,#27000099),url(noel.jpg)}footer{background:#231e1a;color:white;padding:50px 5%;gap:24px;flex-wrap:wrap}
+dialog{border:none;margin:0 0 0 auto;padding:32px;width:min(460px,100%);height:100%;max-height:none;max-width:none;color:inherit}dialog::backdrop{background:#160c0666}dialog p{line-height:1.6}dialog .row{margin:18px 0;gap:14px}dialog .row button{margin:0;text-decoration:none}dialog a{text-decoration:underline}.close{float:right;font-size:28px}dialog h2{margin-right:32px}.thumb{width:78px;flex-shrink:0;margin:0}.info{flex:1;text-align:left}.menu{display:none}
+@media(max-width:800px){aside{justify-content:center;height:34px;font-size:11px}aside button,nav{display:none}.menu{display:block}.logo{font-size:20px}.logo small{font-size:10px;letter-spacing:4px}.actions{gap:13px}.actions svg{width:21px}header{padding:16px 5%}.hero{height:660px;background-size:cover,auto 85%;background-position:center,center 60px;background-repeat:no-repeat;background-color:#402812}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#402812 9%,transparent 25%,transparent 66%,#372011 94%)}form{left:5%;width:90%;top:70px}input{height:40px;font-size:16px}.arrow{width:32px;height:32px;top:46%}.grid{grid-template-columns:repeat(2,1fr);gap:26px 12px}main{padding:34px 4%}.row>button{font-size:13px}h2{font-size:26px}h1{font-size:40px}.copy p{font-size:15px}.heart{top:6px;right:6px;width:30px;height:30px}article p{font-size:13px}footer{flex-direction:column}}
+
+.story{background:url(campagne1.jpg) center/cover;color:white;padding:13vw 8%;margin:5vw 0}
+.story h2{font-size:clamp(38px,4vw,82px);margin:14px 0}
+.story p{margin:0 0 26px;line-height:1.6}
+.gift{background-image:url(campagne0.jpg)}
+.guide,.journal{margin:5vw auto;width:90%}
+.families,.links{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.families button{text-align:left;font:24px var(--font)}
+.families .photo{aspect-ratio:1.3}
+.families small{display:block;font:15px var(--font);margin-top:8px;color:#62584f}
+.journal{max-width:980px}
+details{border-top:1px solid #dcd5cd;padding:22px 0;line-height:1.7}
+summary{cursor:pointer;font:20px var(--font)}
+details button{text-decoration:underline}
+.links{padding:42px 5%;background:#f6f3ef;text-align:center}
+.links strong{display:block;margin-bottom:8px;font:23px var(--font)}
+@media(max-width:800px){
+.story{padding:285px 6% 34px;background-position:80% center;background-image:linear-gradient(transparent 35%,#110f09ed),url(campagne1.jpg);margin:35px 0}
+.gift{background-image:linear-gradient(transparent 35%,#110f09ed),url(campagne0.jpg)}
+.families,.links{grid-template-columns:1fr;gap:28px}
+.families .photo{aspect-ratio:1.7}
+.journal{margin:45px auto}
+}
+
+#mega{position:absolute;z-index:5;left:0;right:0;background:#fffaf4;color:#30251e;text-align:left;padding:26px 5%;box-shadow:0 12px 20px #0002;max-height:65vh;overflow:auto}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.categories h3{margin:0 0 9px;font:22px var(--font)}
+.categories button,.mobileLinks button{display:block;text-align:left;padding:6px 0}
+.categories button:hover{text-decoration:underline}
+#mega>.row{margin-bottom:20px;border-bottom:1px solid #ded5ca}
+#mega>.row button{margin-bottom:15px}
+.mobileLinks{border-top:1px solid #ddd;margin-top:22px;padding-top:16px}
+@media(max-width:800px){#mega{display:none}.categories{grid-template-columns:1fr}}
+
+h1,h2,.winter h2,.logo,.categories h3,.families button,.links strong,summary{font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.logo{letter-spacing:.04em}
+.logo small,.cta,.dark,strong,.row>button,.tag{font-weight:650}
+.families small{font-weight:400;letter-spacing:normal}
+nav{gap:clamp(16px,3vw,60px);padding-inline:2%}
+dialog h2{font-size:clamp(23px,2.4vw,32px);overflow-wrap:anywhere}
+@media(max-width:1000px){nav{font-size:13px;gap:14px}}
+@media(max-width:800px){h1,.winter h2,.story h2{font-size:clamp(29px,8.7vw,40px)}.row>button{flex-shrink:0}main h2{font-size:clamp(19px,5.5vw,26px)}input{font-size:14px}article strong{font-size:16px}.logo small{letter-spacing:4px}}
+
+nav{gap:0;justify-content:space-evenly;font-size:clamp(12px,1vw,17px)}
+nav button[aria-expanded=true]{text-decoration:underline;text-underline-offset:6px}
+#mega{padding:24px 6%}
+#mega .categories{display:block;columns:3;column-gap:4vw}
+.categories a{display:block;padding:8px 0;break-inside:avoid}
+.categories a:hover{text-decoration:underline}
+.categories details{padding:14px 0}
+.categories summary{font-size:17px}
+#content .categories{display:block}
+#mega h3{margin:0;font-size:21px}
+#mega .row{padding-bottom:12px}
+#mega .row button{margin:0}
+@media(max-width:1050px){nav{display:none}.menu{display:block}#mega{display:none}}
+@media(min-width:801px) and (max-width:1050px){header .logo{margin-right:auto;margin-left:18px}}
+
+.club{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:46px 22px 56px;background:radial-gradient(ellipse at center,#fffcf6,#f4e8d8)}
+.club .orbit{position:absolute;width:clamp(280px,38vw,600px);height:auto;left:0;top:50%;transform:translate(-58%,-50%);color:#bf905b;stroke-width:.7;opacity:.65;z-index:-1}
+.club .right{left:auto;right:0;transform:translate(58%,-50%) rotate(180deg)}
+.sigil{width:72px;height:56px;color:#94602f;margin-bottom:14px}
+.club .tag{font-size:11px;color:#82532e}
+.club h2{font-size:clamp(30px,3vw,54px);margin:14px 0}
+.club p{max-width:560px;margin:0 auto 24px;line-height:1.7;color:#56483e;text-wrap:balance}
+.club button{color:white;background:#31241d;border-radius:6px;padding:17px 26px;font-size:14px;font-weight:600}
+.services{display:grid;grid-template-columns:repeat(4,1fr);background:#241e1b;color:#e3d8cd;padding:54px 4%}
+.services button{display:flex;align-items:center;text-align:left;justify-content:center;gap:17px;font-size:13px;line-height:1.55}
+.services button+button{border-left:1px solid #ffffff30}
+.services strong{display:block;color:white;font-size:16px;margin-bottom:4px}
+.services svg{width:34px;height:34px;color:#e6bc89;stroke-width:1.25}
+footer{background:#fffcf8;color:#392d25;font-size:13px}
+@media(max-width:980px){.services{grid-template-columns:1fr 1fr;row-gap:36px;padding:36px 2%}.services button:nth-child(3){border:0}.club .orbit{opacity:.3}}
+@media(max-width:620px){.services button{flex-direction:column;text-align:center;gap:9px;font-size:11px}.services strong{font-size:13px}.club .orbit{top:12%;width:210px}.club p{font-size:14px}.club .tag{letter-spacing:2px}.club{padding:36px 20px 42px}}
+
+footer{display:block;padding:60px 6% 26px;background:#fffcf8;color:#52483f;font-size:14px}
+.footgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.footgrid h3{margin:0 0 18px;font-size:16px;color:#2d221b}
+.footgrid h3:after{content:"";display:block;width:28px;height:2px;background:#bd905d;margin-top:13px}
+.footgrid :is(a,button){display:block;text-align:left;line-height:1.55;padding:6px 0}
+.footgrid :is(a,button):hover,.fine button:hover{color:#8e561e;text-decoration:underline;text-underline-offset:4px}
+.footrow,.cards,.share,.fine,.locale{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.footrow{justify-content:space-between;margin:44px 0 30px;font-size:13px;font-weight:550}
+.cards i{background:white;border:1px solid #e3dcd4;border-radius:5px;width:62px;height:33px;display:grid;place-items:center;color:#162e80;font-size:14px;font-weight:800}
+.share a,.share button,.up{border-radius:50%;width:38px;height:38px;display:grid;place-items:center;background:#30251e;color:#fff}
+.share svg{width:18px}
+.fine{border-top:1px solid #ded4c9;padding-top:24px;font-size:12px;gap:24px}
+.locale{margin-left:auto;gap:8px;font-weight:600}
+.locale i{width:18px;height:12px;background:linear-gradient(90deg,#153582 33%,white 33% 67%,#dc3434 67%);border-radius:2px}
+.up{width:44px;height:44px;color:#f5d2a4}
+@media(max-width:900px){.footgrid{grid-template-columns:1fr 1fr}.footrow{gap:26px}.fine{gap:16px}}
+@media(max-width:600px){footer{padding:36px 5% 22px;font-size:12px}.footgrid{gap:28px 14px}.footgrid h3{font-size:14px;margin-bottom:10px}.footrow{margin:30px 0;justify-content:center}.cards,.share{justify-content:center}.cards span{width:100%}.fine{justify-content:center}.fine>span:first-child{width:100%;text-align:center}.locale{margin:0}.up{width:36px;height:36px}}
+
+#social{text-align:center;padding:32px 2% 6vw}
+#social h2{font-size:clamp(21px,1.8vw,32px);margin:0}
+#social svg{vertical-align:-.15em;width:1em;height:1em;stroke-width:2}
+#social p{font-size:clamp(17px,2vw,34px);letter-spacing:-.03em;margin:10px auto 3vw;text-wrap:balance}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);gap:.6vw}
+.memory{display:block;width:100%;aspect-ratio:1;background:url(inspirations.jpg) var(--x) var(--y)/302% auto}
+.mosaic button:first-child{grid-area:1/1/3/3}
+.mosaic button{position:relative}
+.mosaic button:after{content:'＋';position:absolute;right:9px;bottom:9px;background:#fff;color:#33251b;border-radius:50%;width:30px;line-height:30px;opacity:0}
+.mosaic button:is(:hover,:focus-visible):after{opacity:1}
+#content .row button{padding:10px;font-size:20px}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(4,1fr);gap:4px}#social{padding:12px 2% 40px}#social p{margin-bottom:22px}}
+
+.journal{width:84%;max-width:1640px;color:#262526;padding:24px 0}
+.newshead{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.newshead h2{margin:0;font-size:clamp(21px,1.8vw,34px);letter-spacing:0}
+.newshead button{font-weight:550}
+.newsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,.65vw,16px)}
+.cover{display:block;aspect-ratio:3/4;background:url(journal.jpg) 0 0/201% auto}
+.newsgrid small{display:block;text-transform:uppercase;font-size:clamp(10px,.79vw,14px);line-height:1.55;font-weight:600;margin:15px 0 8px}
+.newsgrid time{color:#727176;font-weight:500;white-space:nowrap}
+.newsgrid strong{display:block;font-size:clamp(14px,1.08vw,20px);line-height:1.5;font-weight:600;padding-right:6%}
+.newsitem{display:flex;gap:15px;align-items:center;text-align:left;width:100%;margin-bottom:18px;line-height:1.45;font-weight:600}
+.newsitem .cover{flex:0 0 78px}
+.reading button{display:block;margin:20px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){.journal{width:92%}.newsgrid{grid-template-columns:1fr 1fr;gap:24px 10px}.newshead button{font-size:12px}.newsgrid time{display:block}.newsgrid small{margin:10px 0 4px}.newsgrid strong{padding:0}}
+@media(min-width:851px){.newsgrid time:before{content:" — "}}
+
+#coach{width:84%;max-width:1640px;margin:5vw auto;color:#292522;line-height:1.55}
+.coachIntro{display:grid;grid-template-columns:1fr 2fr;background:#f8f6f2}
+.coachIntro img{width:100%;height:100%;object-fit:cover;min-height:0}
+.coachIntro div{align-self:center;padding:6% 11%}
+.coachIntro h2{font-size:clamp(23px,2vw,38px);margin-bottom:18px}
+.coachIntro p{margin:2em 0;max-width:54ch}
+.coachIntro button{font-weight:650}
+.coachCards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw;margin-top:4vw}
+.coachCards button{border:1px solid #d5ccc2;display:flex;flex-direction:column;align-items:center;padding:36px 8% 26px}
+.coachCards svg{width:54px;height:54px;margin-bottom:20px}
+.coachCards strong{font-size:clamp(17px,1.32vw,24px)}
+.coachCards span{margin:8px 0 26px;text-wrap:balance}
+.coachCards u{margin-top:auto;width:100%;padding-top:22px;border-top:1px solid #d5ccc2;text-underline-offset:4px}
+@media(max-width:850px){#coach{width:92%;margin:42px auto}.coachCards,.coachIntro{grid-template-columns:1fr}.coachIntro img{height:auto;aspect-ratio:1.45;object-position:center 40%}.coachIntro div{padding:26px}.coachCards{gap:14px}.coachCards button{padding:22px}.coachCards svg{margin-bottom:10px;width:42px;height:42px}.coachIntro p{margin:18px 0}}
+
+.footrow{margin:48px 0 44px}
+.cards{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:100%}
+.cards span{grid-column:1/-1;text-align:left;font-size:11px;color:#736a62}
+.cards i{font:800 13px var(--font);display:flex;align-items:center;justify-content:center;width:clamp(52px,4.6vw,80px);height:auto;aspect-ratio:1.9;color:#171719}
+.cards i:first-of-type em,.cards i:nth-of-type(4) em{background:linear-gradient(115deg,#075797,#76b1df,#e22431);color:white;letter-spacing:-1px;padding:1px 5px}
+.cards i:nth-of-type(4) em{background:#2067ab;font-size:11px}
+.cards i:nth-of-type(3),.cards i:nth-of-type(5){color:#153b80;font-style:italic}
+.cards i:nth-of-type(7){font-weight:550;gap:2px}
+.cards i:nth-of-type(7) em{font:800 16px var(--font);background:conic-gradient(#ea4335,#4285f4,#34a853,#fbbc05,#ea4335);background-clip:text;color:transparent}
+.cards i:nth-of-type(8){color:#ff5428}
+.cards i:last-child{font-size:8px;line-height:1.1}
+.policies{display:flex;flex:1;flex-wrap:wrap;gap:16px 21px;align-items:center}
+.fine{line-height:1.55}
+.policies button{text-align:left}
+@media(max-width:1000px){.footrow{justify-content:center}.policies{flex-basis:100%}.locale{margin:0}.fine{justify-content:space-between}}
+@media(max-width:680px){.cards{grid-template-columns:repeat(5,1fr)}.cards i{width:100%;font-size:11px}.cards span{text-align:center}.cards{width:min(100%,360px)}.footrow{margin:32px 0}.policies{display:grid;grid-template-columns:1fr 1fr;gap:14px}.policies span{grid-column:1/-1}}
+
+h2,.families button,summary,.categories h3{font-weight:500;letter-spacing:0;line-height:1.22}
+h1,.winter h2,.story h2{font-weight:400;letter-spacing:0;line-height:1.13;text-wrap:balance}
+.copy p,.story p{font-weight:300;line-height:1.45;text-wrap:balance}
+.copy p{font-size:clamp(16px,1.58vw,28px)}
+.copy .tag,.story .tag{display:inline-block;background:#5b6078;padding:3px 9px;font-weight:600;letter-spacing:.02em;line-height:1.3;font-size:clamp(12px,1.1vw,20px);text-shadow:none}
+.cta,.dark,.row>button,strong,.newsgrid strong{font-weight:500}
+nav,.families small{font-weight:400}
+@media(max-width:800px){.copy p{font-size:16px}.copy h1,.winter h2{font-size:clamp(30px,8.7vw,46px)}}
+.footerBrand{display:flex;align-items:center;gap:4%;margin-bottom:38px;color:#30251e}
+.footerBrand:before,.footerBrand:after{content:"";flex:1;height:1px;background:#ded4c9}
+
+.countryPicker{position:relative;margin-left:auto}
+.locale{height:44px}
+.locale svg{width:17px}
+.locale[aria-expanded=true] svg{transform:rotate(180deg)}
+#countries{position:absolute;bottom:calc(100% + 10px);right:0;width:250px;padding:18px;background:#fffcf8;border:1px solid #e8dfd3;box-shadow:0 6px 26px #30251e24;border-radius:8px;z-index:6}
+#countries strong{font-size:15px}
+#countries small{display:block;font-size:12px;margin:4px 0 12px}
+#countries button{display:flex;align-items:center;width:100%;padding:12px;gap:12px;border-radius:4px;font-size:14px}
+#countries button:hover,#countries [aria-pressed=true]{background:#f3e5d4}
+#countries [aria-pressed=true]:after{content:"✓";margin-left:auto}
+#countries i{width:18px;height:12px;border-radius:2px}
+.countryPicker i[data-code="FR"]{background:linear-gradient(90deg,#153582 33%,white 33% 67%,#dc3434 67%)}
+.countryPicker i[data-code="BE"]{background:linear-gradient(90deg,#151515 33%,#ffda39 33% 67%,#dc3434 67%)}
+.countryPicker i[data-code="LU"]{background:linear-gradient(#e33b49 33%,white 33% 67%,#38aeda 67%)}
+@media(max-width:1000px){.countryPicker{margin-left:0}#countries{left:0;right:auto}}
+</style><link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="collection.css"><link rel="stylesheet" href="product.css"></head>
+<body>
+<svg style="display:none"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z"/></symbol><symbol id="bag" viewBox="0 0 24 24"><path d="M4 7H20L21 22H3ZM8 10V6A4 4 0 0 1 16 6V10"/></symbol></svg>
+<aside><button onclick="shipping()"><svg viewBox="0 0 24 24"><path d="M5 18H1V5H15V18H9M15 9H20L23 14V18H21M15 18H17"/><circle cx="7" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></svg>Livraison</button><div class="announcements" aria-label="Annonces">
+<div class="messages">
+<span>Livraison offerte dès 49 € d’achat</span>
+<span>Des idées cadeaux à moins de 25 €</span>
+<span>Découvrez la collection d’hiver</span>
+</div>
+<button class="pauseAds" aria-label="Mettre les annonces en pause" onclick="toggleAds()"></button>
+</div><button onclick="help()">Aide et contact</button></aside>
+<section class="hero">
+<header><button class="menu" aria-label="Menu" onclick="mobileMenu()">☰</button>
+<a class="logo" href="./index.html">FLAMME<small>ASTRALE</small></a>
+<form><button aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><input type="search" aria-label="Recherche" placeholder="Rechercher une bougie, un parfum…"></form>
+<div class="actions"><button aria-label="Mon espace" onclick="account()"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 22a9 9 0 0 1 18 0"/></svg></button><button aria-label="Favoris" onclick="favorites()"><svg><use href="#heart"/></svg><b id="nf"></b></button><button aria-label="Panier" onclick="basket()"><svg><use href="#bag"/></svg><b id="nb"></b></button></div></header>
+<nav aria-label="Navigation principale"></nav>
+<div id="mega" hidden></div>
+<button class="arrow prev" aria-label="Précédent" onclick="slide(1-current)"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="arrow next" aria-label="Suivant" onclick="slide(1-current)"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+<div class="copy"><div class="tag">COLLECTION D’HIVER</div><h1>La douceur des soirées d’hiver</h1><p>Des bougies parfumées pour réchauffer votre intérieur</p><button class="cta" onclick="current?detail(4):openCatalog()">Découvrir la collection</button></div>
+<div class="dots"><button aria-label="Hiver" class="active" onclick="slide(0)"></button><button aria-label="Noël" onclick="slide(1)"></button></div></section>
+<main id="catalog" hidden></main><div id="home"><main id="selection"><div class="row"><h2>Nos coups de cœur</h2><button onclick="openCatalog()">Tout voir　→</button></div><div class="grid"></div></main>
+<section class="winter" id="winter"><div class="copy"><div class="tag">ÉDITION DE NOËL</div><h2>Rouge de fête</h2><p>Orange douce, cannelle et une pointe de girofle</p><button class="cta" onclick="detail(4)">Découvrir la bougie</button></div></section>
+<section class="story" id="forest"><span class="tag">LES BOISÉES</span><h2>Forêt boréale</h2><p>Le parfum du sapin et du cèdre, comme au chalet.</p><button class="cta" onclick="detail(3)">Découvrir la bougie</button></section>
+<section class="guide" id="parfums"><h2>Quel parfum vous ressemble ?</h2>
+<div class="families">
+<button onclick="list('Les boisées',[0,3])"><span class="photo"></span>Les boisées →<small>Santal, cèdre et sapin</small></button>
+<button onclick="list('Les gourmandes',[1,4])"><span class="photo" style="background-position:100% 0"></span>Les gourmandes →<small>Vanille, orange et cannelle</small></button>
+<button onclick="detail(2)"><span class="photo" style="background-position:0 100%"></span>Les florales →<small>Rose et pivoine</small></button>
+</div></section>
+<section class="story gift" id="cadeaux"><span class="tag">IDÉES CADEAUX</span><h2>Une flamme à offrir</h2><p>Nos bougies à moins de 25 € pour les fêtes.</p><button class="cta" onclick="list('Cadeaux à moins de 25 €',[1,2,3,0])">Voir la sélection</button></section>
+<section id="coach" aria-labelledby="coachTitle">
+<div class="coachIntro">
+<img src="coach.jpg" alt="Bougie rubis sur un coffret vert noué de velours rouge" width="900" height="900">
+<div><h2 id="coachTitle">Le Coach cadeaux</h2>
+<strong>Quelle bougie lui offrir ?</strong>
+<p>Deux questions sur votre budget et ses goûts pour trouver la bougie qui lui fera plaisir.</p>
+<button onclick="giftQuiz()">Trouver mon cadeau　→</button></div></div>
+<div class="coachCards">
+<button onclick="scents()"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V26M24 36Q10 36 8 25Q20 24 24 36M24 40Q26 28 40 29Q37 40 24 40M24 25C8 23 10 5 19 13C18 1 30 1 29 13C38 5 40 23 24 25Z"/><circle cx="24" cy="18" r="2"/></svg><strong>Quel parfum choisir ?</strong><span>De la pivoine au bois de santal, explorez les familles de parfums.</span><u>Découvrir les senteurs</u></button>
+<button onclick="readNews(0)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 16h38v8H5zM8 24v18h32V24M24 16v26M24 16Q17 0 11 7Q5 16 24 16Q31 0 37 7Q43 16 24 16Z"/></svg><strong>Un Secret Santa en vue ?</strong><span>Trois idées de cadeaux parfumés à moins de 25 €.</span><u>Voir les idées cadeaux</u></button>
+<button onclick="readNews(1)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 20h14v21H17zM11 41h26M24 20v-4M24 16Q16 13 24 3Q32 13 24 16ZM8 12v8M4 16h8M39 4v10M34 9h10"/></svg><strong>Une table de fête à dresser ?</strong><span>Associez trois couleurs pour une table de Noël à la lueur des bougies.</span><u>Lire nos conseils</u></button>
+</div></section>
+<section class="journal" id="journal" aria-label="Le journal de Flamme Astrale">
+<div class="newshead"><h2>À LA UNE</h2><button onclick="browseNews()">Parcourir les articles　→</button></div><div class="newsgrid"><article><button onclick="readNews(0)"><span class="cover" style="background-position:0% 0%"></span><small>Idées cadeaux<time datetime="2026-12-17">17 décembre 2026</time></small><strong>Secret Santa · trois bougies à offrir pour moins de 25 €</strong></button><template><p>Pour un collègue qui aime les pauses gourmandes, choisissez Lune de vanille à 22,90 €. Pour un amateur de balades en forêt, les notes de sapin et de cèdre de Forêt boréale évoquent un sentier de montagne, pour 24,90 €.</p><p>Avec son verre rose pâle, Rose céleste à 21,90 € fera plaisir à qui préfère les bouquets. Glissez une petite carte sous le ruban avec un indice sur votre identité.</p><button onclick="list('Secret Santa',[1,3,2])">Voir les trois bougies →</button></template></article><article><button onclick="readNews(1)"><span class="cover" style="background-position:100% 0%"></span><small>Noël<time datetime="2026-12-17">17 décembre 2026</time></small><strong>Trois couleurs pour une table de Noël</strong></button><template><p>Commencez par une nappe écrue. Ajoutez des serviettes vert sapin puis une touche de rouge rubis dans la verrerie. Pour prolonger cette palette au salon, reprenez ce même rouge avec la bougie Rouge de fête.</p><button onclick="detail(4)">Voir Rouge de fête →</button></template></article><article><button onclick="readNews(2)"><span class="cover" style="background-position:0% 100%"></span><small>Conseils<time datetime="2026-12-17">17 décembre 2026</time></small><strong>Comment offrir une bougie sans connaître ses goûts ?</strong></button><template><p>Pensez à ses petits plaisirs. Un bouquet sur la table chaque dimanche ? Rose céleste rappelle la pivoine fraîche. Pour quelqu’un qui aime préparer des gâteaux, Lune de vanille évoque une cuisine parfumée au retour du marché.</p><button onclick="list('À offrir',[2,1])">Découvrir ces idées cadeaux →</button></template></article><article><button onclick="readNews(3)"><span class="cover" style="background-position:100% 100%"></span><small>Maison<time datetime="2026-12-17">17 décembre 2026</time></small><strong>Quelle senteur choisir pour le salon ?</strong></button><template><p>Pour un salon aux tons chauds, prolongez la douceur du bois et du lin avec les notes ambrées du santal. Si vous préférez une impression de fraîcheur, choisissez le sapin et le cèdre de Forêt boréale.</p><button onclick="list('Pour le salon',[0,3])">Comparer les deux bougies →</button></template></article></div></section>
+<section id="social" aria-labelledby="social-title">
+<h2 id="social-title"><a href="https://www.instagram.com/explore/tags/flammeastrale/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6" r=".7"/></svg> #FlammeAstrale</a></h2>
+<p>Partagez vos soirées à la lueur des bougies</p>
+<div class="mosaic"></div>
+</section>
+</div><div id="privileges">
+<section class="club" aria-labelledby="clubtitle">
+<svg class="orbit" viewBox="0 0 400 400" aria-hidden="true">
+<circle cx="200" cy="200" r="115"/><circle cx="200" cy="200" r="151"/><circle cx="200" cy="200" r="188" stroke-dasharray="1 6"/>
+<path d="M296 109l4 14 14 4-14 4-4 14-4-14-14-4 14-4zM344 231l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="298" cy="260" r="4" fill="currentColor"/></svg>
+<svg class="orbit right" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="115"/><circle cx="200" cy="200" r="151"/><circle cx="200" cy="200" r="188" stroke-dasharray="1 6"/><path d="M296 109l4 14 14 4-14 4-4 14-4-14-14-4 14-4zM344 231l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="298" cy="260" r="4" fill="currentColor"/></svg>
+<svg class="sigil" viewBox="0 0 80 62" aria-hidden="true"><path d="M40 56C19 50 24 33 33 24Q41 15 39 5C59 24 61 46 40 56ZM40 56Q30 49 40 34Q50 49 40 56ZM13 16v14m-7-7h14m44 11v12m-6-6h12M60 7v6m-3-3h6"/><path d="M26 50A23 23 0 0 1 32 12M48 12A23 23 0 0 1 57 47" opacity=".5"/></svg>
+<div class="tag">PROGRAMME DE FIDÉLITÉ</div>
+<h2 id="clubtitle">Le Cercle Astral</h2>
+<p>Découvrez nos prochaines collections en avant-première et profitez d’offres réservées aux membres.</p>
+<button onclick="clubInfo()">Demander une invitation　→</button>
+</section>
+<section class="services" aria-label="Services de la boutique">
+<button onclick="shipping()"><svg viewBox="0 0 32 32"><path d="M3 9l13-6 13 6v14l-13 6-13-6zM3 9l13 6 13-6M16 15v14M10 6l13 6v6"/></svg><span><strong>Livraison offerte</strong>Dès 49 € d’achat</span></button>
+<button onclick="scents()"><svg viewBox="0 0 32 32"><path d="M6 14h20v12q0 3-3 3H9q-3 0-3-3zM16 12q-6-2 0-10 6 8 0 10M10 20h12M13 24h6"/></svg><span><strong>Guide des parfums</strong>Trouver ma senteur</span></button>
+<button onclick="favorites()"><svg viewBox="0 0 24 24"><use href="#heart"/></svg><span><strong>Mes favoris</strong>Retrouver ma sélection</span></button>
+<button onclick="help()"><svg viewBox="0 0 32 32"><path d="M5 5h22q2 0 2 2v14q0 2-2 2H14l-8 6v-6H5q-2 0-2-2V7q0-2 2-2zM10 12h12m-12 5h8"/></svg><span><strong>Besoin d’aide ?</strong>Contacter la boutique</span></button>
+</section></div>
+<footer>
+<div class="footerBrand"><a class="logo" href="#" aria-label="Flamme Astrale — Retour en haut">FLAMME<small>ASTRALE</small></a></div>
+<div class="footgrid">
+<section><h3>Flamme Astrale</h3>
+<a href="#selection">Nos coups de cœur</a><a href="#forest">La collection d’hiver</a><a href="#cadeaux">Nos idées cadeaux</a><a href="#privileges">Le Cercle Astral</a><a href="#journal">Le journal</a><a href="#social">Sur Instagram</a></section>
+<section><h3>Nos collections</h3>
+<a href="#collections/bougie-parfumee">Bougies parfumées</a><a href="#collections/bougie-decoration">Bougies décoratives</a><a href="#collections/bougie-gourmande">Bougies gourmandes</a><a href="#collections/bougie-noel">Bougies de Noël</a><button onclick="openCatalog()">Toutes les bougies</button></section>
+<section><h3>Conseils & inspirations</h3>
+<a href="#parfums">Choisir son parfum</a><a href="#guides/fabriquer-des-bougies">Fabriquer des bougies</a><a href="#guides/bougie-et-chandelle">Bougie ou chandelle ?</a><a href="#guides/bougie-noire-signification">La symbolique du noir</a><button onclick="panel('Tous les guides','<div class=categories>'+guideLinks()+'</div>')">Tous les guides</button></section>
+<section><h3>Infos pratiques</h3>
+<button onclick="help()">Aide et contact</button><button onclick="shipping()">Livraison</button><button onclick="paymentInfo()">Paiement</button><button onclick="favorites()">Mes favoris</button><button onclick="basket()">Mon panier</button></section>
+</div>
+<div class="footrow">
+<button class="cards" onclick="paymentInfo()"><span>Paiements envisagés</span><i><em>CB</em></i><i aria-label="Mastercard"><svg viewBox="0 0 42 24" stroke="none" style="stroke:none;width:36px"><circle cx="15" cy="12" r="11" fill="#e41a2b"/><circle cx="27" cy="12" r="11" fill="#ff9d00" opacity=".85"/></svg></i><i>VISA</i><i><em>AMEX</em></i><i>PayPal</i>
+<i><svg viewBox="0 0 24 24" style="fill:black;stroke:none;width:15px"><path d="M17 1q0 5-5 5 0-4 5-5M21 9q-5 4 0 8-3 7-6 5-3-1-5 0-4 2-7-7Q1 5 9 7q3 1 5 0 4-2 7 2"/></svg>Pay</i><i><em>G</em> Pay</i><i>Alma</i><i>Klarna</i><i>VIREMENT<br>BANCAIRE</i></button>
+<div class="share"><a aria-label="Partager sur Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fflammeastrale.fr%2F" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M14 22V13h3l.6-4H14V7q0-2 2-2h2V2h-3q-5 0-5 5v2H7v4h3v9Z"/></svg></a>
+
+<a aria-label="Instagram · #FlammeAstrale" href="https://www.instagram.com/explore/tags/flammeastrale/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".7"/></svg></a>
+<a aria-label="Rechercher Flamme Astrale sur Pinterest" href="https://www.pinterest.fr/search/pins/?q=flammeastrale" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M9 22a10 10 0 1 1 2 0l1-5c4 3 8-1 8-6 0-8-14-9-15 0 0 2 1 4 3 4l.4-2C4 7 17 2 17 11c0 6-5 6-5 3l1-4c0-4-5-2-4 3l-1 5z"/></svg></a>
+<a aria-label="Rechercher Flamme Astrale sur YouTube" href="https://www.youtube.com/results?search_query=flammeastrale" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="4" fill="white"/><path d="M10 8v8l6-4z" fill="#30251e" stroke="none"/></svg></a>
+<a aria-label="TikTok · #FlammeAstrale" href="https://www.tiktok.com/tag/flammeastrale" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21 8q-6 0-7-6v14a5 5 0 1 1-5-5" stroke-width="3.5"/></svg></a></div></div>
+<div class="fine"><div class="policies"><span>© Flamme Astrale 2026</span><button onclick="panel('Données personnelles','<p>Votre panier et vos favoris sont enregistrés dans ce navigateur. Vous pouvez les effacer dans les paramètres de données du site.</p><p>Une demande d’invitation ouvre votre messagerie. Vous décidez ensuite d’envoyer le message.</p>')">Données personnelles</button><button onclick="mobileMenu();$('#content h2').textContent='Plan du site'">Plan du site</button><button onclick="copyShop()">Copier le lien</button><a href="mailto:?subject=Flamme%20Astrale&body=https%3A%2F%2Fflammeastrale.fr%2F">Partager par e-mail</a></div><div class="countryPicker">
+<button class="locale" aria-expanded="false" aria-controls="countries"><span>FRANCE</span><i></i><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+<div id="countries" hidden><strong>Pays de livraison</strong><small>Français · EUR €</small></div></div>
+<button class="up" aria-label="Retour en haut"><svg viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></button></div>
+</footer>
+<dialog><button class="close" aria-label="Fermer" onclick="dlg.close()">×</button><div id="content"></div></dialog>
+<script src="collection.js"></script><script src="product.js"></script><script src="shop.js"></script></body></html>
