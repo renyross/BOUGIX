@@ -31,7 +31,7 @@ function showProduct(i){
  page.hidden=false
  page.classList.add('productPage')
  document.title=name+' – Bougie parfumée | Flamme Astrale'
- const related=all.filter(j=>j!==i).sort((a,b)=>Number(families[b]===families[i])-Number(families[a]===families[i]))
+ const related=all.filter(j=>j!==modelOf(i)).sort((a,b)=>Number(families[b]===families[i])-Number(families[a]===families[i]))
  const palette=[i,...related.slice(0,5)]
  const mood={Boisé:'Une promenade sous les arbres, entre écorce sèche et résine chaude.',Floral:'Un bouquet fraîchement coupé, avec des pétales doux et des notes légères.',Gourmand:'Un souvenir de pâtisserie, à la fois doux et enveloppant.',Fruité:'Des fruits mûrs et une pointe de fraîcheur acidulée.',Frais:'Une impression de grand air aux accents lumineux.'}[families[i]]
  page.innerHTML=`
@@ -48,6 +48,7 @@ function showProduct(i){
  <div class="unitPrice">${euro(price)}</div>
  <p>Parfum sélectionné · <strong>${scent}</strong></p>
  <div class="swatches">${palette.map(j=>`<a href="${productPath(j)}" aria-label="${products[j][0]}" title="${products[j][1]}" ${j===i?'aria-current="page"':''}>${photo(j,true)}</a>`).join('')}</div>
+ ${optionsFor(i).length>1?`<p>Coloris · <strong>${colors[i]}</strong></p>${colorStrip(i,'sheet')}`:''}
  <p class="delivery">${deliveryText()}</p>
  <button class="shipLink" onclick="shipping()">Voir les conditions de livraison</button>
  <div class="order"><select aria-label="Quantité" id="quantity">${Array.from({length:10},(_,k)=>`<option value="${k+1}">Qté · ${k+1}</option>`).join('')}</select>
@@ -65,7 +66,7 @@ function showProduct(i){
  <div><details id="specs"><summary>Caractéristiques</summary>Contenant · ${materials[i]}<br>Couleur · ${colors[i]}<br>Famille olfactive · ${families[i]}</details>
  <details><summary>Dimensions et durée de combustion</summary>Ces données restent à confirmer par le fournisseur.</details>
  <details><summary>Livraison</summary><span class="deliveryDetails">${deliveryText()}</span></details></div></section>
- <h2>Complétez votre ambiance</h2><div class="pairings">${related.slice(0,5).map(j=>`<a href="${productPath(j)}">${photo(j)}<strong>${products[j][0]}</strong><br>${euro(products[j][2])}</a>`).join('')}</div>
+ <h2>Complétez votre ambiance</h2><div class="pairings">${related.slice(0,5).map(pairCard).join('')}</div>
  <section class="reviewNote" id="reviews" aria-label="Avis clients"></section>
  <h2>Découvrez aussi</h2><div class="pills relatedPills"><a href="#collections/bougie-parfumee">Toutes les bougies</a><a href="#collections/bougie-vanille">Vanille</a><a href="#collections/bougie-ambre">Ambre</a><a href="#collections/bougie-cadeau">Idées cadeaux</a></div>
  <h2 id="related">Vous aimerez aussi</h2><div id="results">${related.slice(5).map(productCard).join('')}</div>
@@ -83,7 +84,7 @@ function renderReviews(i){
  const [name,scent]=products[i]
  const examples=location.protocol==='file:'||new URLSearchParams(location.search).get('demo')==='1'
  if(!examples){
-  root.innerHTML='<h2>AVIS</h2><p>Aucun avis publié pour cette bougie.</p>'
+  root.innerHTML='<div class="reviewEmpty"><h2>Avis clients</h2><p>Aucun avis publié pour cette bougie.</p></div>'
   return
  }
  const reviews=[
@@ -97,36 +98,58 @@ function renderReviews(i){
  const total=reviews.length
  const avg=reviews.reduce((sum,r)=>sum+r[1],0)/total
  const stars=n=>`<span class="ratingStars" role="img" aria-label="${n.toFixed(1)} sur 5" style="--score:${n*20}%">★★★★★</span>`
- root.innerHTML=`<h2>AVIS</h2>
- <div class="reviewIntro"><div>
- <div class="score">${avg.toFixed(1).replace('.',',')} ${stars(avg)}</div>
- <p>Basé sur ${total} avis fictifs</p>
- <div class="demoNote">Démonstration · Aucun avis client publié</div>
- <h3>Aperçu de la notation</h3>
+ root.innerHTML=`<div class="reviewIntro">
+ <div class="scoreSummary">
+ <h2>Note globale</h2>
+ <div class="score"><span>${avg.toFixed(1).replace('.',',')}<small> / 5</small></span>
+ <div>${stars(avg)}<p>Sur ${total} avis fictifs</p></div></div>
+ <div class="demoNote"><span>Démonstration</span> Aucun avis client publié</div>
+ </div>
+ <div class="breakdown"><h3>Répartition des notes</h3>
  ${[5,4,3,2,1].map(n=>{
  const count=reviews.filter(r=>r[1]===n).length
- return `<div class="scale" aria-label="${count} avis à ${n} étoiles">${n} ★<span><i style="width:${100*count/total}%"></i></span></div>`
+ const percent=count*100/total
+ return `<div class="scale" aria-label="${count} avis à ${n} étoile${n>1?'s':''}"><span>${n} <span aria-hidden="true">★</span></span><div><i style="width:${percent}%"></i></div><span>${Math.round(percent)} %</span></div>`
  }).join('')}</div>
- <div class="reviewSort">${['Les plus récents','Les mieux notés','Avec photos'].map((t,j)=>`<button aria-pressed="${!j}">${t}</button>`).join('')}</div></div>
+ </div>
+ <div class="reviewHeading"><h3>L’avis de nos clients</h3>
+ <button class="readAll" aria-expanded="false" aria-controls="reviewTools reviewCards">Lire tous les avis</button></div>
+ <div id="reviewTools" hidden>
+ <div class="reviewSort">${['Les plus récents','Les mieux notés','Avec photos'].map((t,j)=>`<button aria-pressed="${!j}">${t}</button>`).join('')}</div>
  <label class="reviewSearch"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Rechercher dans les avis" aria-label="Rechercher dans les avis"></label>
- <div class="reviewList" aria-live="polite"></div><button class="moreReviews">Charger plus</button>`
- const sorts=root.querySelectorAll('.reviewSort button'), search=root.querySelector('input'), more=root.querySelector('.moreReviews')
- let order=0,limit=3
+ </div><div class="reviewList" id="reviewCards" aria-live="polite"></div>`
+ const sorts=root.querySelectorAll('.reviewSort button'), search=root.querySelector('input'), readAll=root.querySelector('.readAll'),tools=root.querySelector('#reviewTools')
+ let order=0
+ const expanded=new Set()
  const thumb='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4v11H3zM7 10l5-8q3 0 2 4l-1 3h7q2 0 1 4l-2 7H7"/></svg>'
  function draw(){
   const q=normalize(search.value.trim())
   const rows=reviews.map((r,j)=>j).filter(j=>(order!==2||reviews[j][7])&&normalize(reviews[j].slice(0,5).join(' ')).includes(q))
   if(order===1)rows.sort((a,b)=>reviews[b][1]-reviews[a][1])
-  root.querySelector('.reviewList').innerHTML=rows.slice(0,limit).map(j=>{
+  root.querySelector('.reviewList').innerHTML=rows.slice(0,tools.hidden?4:total).map(j=>{
    const [author,n,title,text,room,yes,no,pic]=reviews[j],vote=demoVotes.get(i+'-'+j)
-   return `<div class="reviewEntry"><div class="reviewBy"><strong>${author}</strong><small>Avis fictif</small><span>${name} · ${room}</span></div>
-   <div><div class="reviewMeta">${stars(n)}<span>Il y a ${j?j+' mois':'2 semaines'}</span></div><h4>${title}</h4><p>${text}</p>
+   const open=expanded.has(j)
+   return `<article class="reviewEntry">
+   <div class="cardScore">${stars(n)} ${n}</div>
+   <div id="reviewText${j}"><h4 ${open?'':'hidden'}>${title}</h4><p>${text}</p></div>
+   <button class="readOne" data-entry="${j}" aria-controls="reviewText${j}" aria-expanded="${open}">${open?'Réduire':'Lire l’avis'}</button>
+   <div ${open?'':'hidden'}>
    ${pic?`<button class="reviewPhoto" aria-label="Agrandir la photo de démonstration" onclick="zoomProduct(${i},${j?1:0})">${photo(i,true)}</button>`:''}
-   <div class="vote">Cet avis vous a-t-il été utile ? ${[yes,no].map((v,k)=>`<button data-review="${j}" data-vote="${k}" aria-label="${k?'Non':'Oui'}" aria-pressed="${vote===k}">${thumb} ${v+Number(vote===k)}</button>`).join('')}</div></div></div>`
+   <div class="vote">Cet avis vous a-t-il été utile ? ${[yes,no].map((v,k)=>`<button data-review="${j}" data-vote="${k}" aria-label="${k?'Non':'Oui'}" aria-pressed="${vote===k}">${thumb} ${v+Number(vote===k)}</button>`).join('')}</div></div>
+   <div class="reviewSignature"><span>${author}</span><span>Il y a ${j?j+' mois':'2 semaines'}</span></div></article>`
   }).join('')||'<p>Aucun avis ne correspond à votre recherche.</p>'
-  more.hidden=limit>=rows.length
+
  }
  root.querySelector('.reviewList').onclick=e=>{
+  const entry=e.target.closest('[data-entry]')
+  if(entry){
+   const id=Number(entry.dataset.entry)
+   if(expanded.has(id))expanded.delete(id)
+   else expanded.add(id)
+   draw()
+   root.querySelector(`[data-entry="${id}"]`).focus({preventScroll:true})
+   return
+  }
   const btn=e.target.closest('[data-review]')
   if(!btn)return
   const key=i+'-'+btn.dataset.review, value=Number(btn.dataset.vote)
@@ -136,11 +159,22 @@ function renderReviews(i){
   root.querySelector(`[data-review="${btn.dataset.review}"][data-vote="${value}"]`).focus({preventScroll:true})
  }
  sorts.forEach((button,j)=>button.onclick=()=>{
-  order=j;limit=3
+  order=j
   sorts.forEach((el,k)=>el.setAttribute('aria-pressed',j===k))
   draw()
  })
- search.oninput=()=>{limit=3;draw()}
- more.onclick=()=>{limit+=3;draw()}
+ search.oninput=draw
+ readAll.onclick=()=>{
+  tools.hidden=!tools.hidden
+  readAll.setAttribute('aria-expanded',String(!tools.hidden))
+  readAll.textContent=tools.hidden?'Lire tous les avis':'Afficher moins d’avis'
+  expanded.clear()
+  search.value=''
+  sorts[0].click()
+ }
  draw()
+}
+
+function pairCard(j){
+ return `<article><a href="${productPath(j)}">${photo(j)}<strong>${products[j][0]}</strong><br>${euro(products[j][2])}</a>${colorStrip(j,'pair')}</article>`
 }

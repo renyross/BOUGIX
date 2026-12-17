@@ -11,15 +11,24 @@ const products=[
  ['Forêt boréale','Sapin & cèdre',2490],
  ['Rouge de fête','Orange, cannelle & girofle',2790],...extraCandles]
 const all=products.map((_,i)=>i), $=s=>document.querySelector(s),dlg=$('dialog')
+const homeColors=[0,1,2,3]
+variantColors.forEach((palette,i)=>palette.forEach(color=>{
+ const [name,scent,price]=products[i]
+ products.push([name+' · '+color,scent,price])
+ colors.push(color)
+ families.push(families[i])
+ materials.push(materials[i])
+}))
+const skus=products.map((_,i)=>i)
 let current=0, fav=[], cart={}
 try{[fav,cart]=JSON.parse(localStorage.astrale)}catch{}
 const euro=n=>(n/100).toFixed(2).replace('.',',')+' €'
-const photo=(i,small=false)=>`<span class="photo ${small?'thumb':''}" style="${i>=5?catalogPhoto(i):i===4?'background:url(noel.jpg) center/cover':'background-position:'+(i%2*100)+'% '+(i>1?100:0)+'%'}"></span>`
+const photo=(i,small=false)=>`<span class="photo ${small?'thumb':''}" style="${i>=baseCount?colorPhoto(i):i>=5?catalogPhoto(i):i===4?'background:url(noel.jpg) center/cover':'background-position:'+(i%2*100)+'% '+(i>1?100:0)+'%'}"></span>`
 function render(){
  try{if(!localStorage.astraleOptOut)localStorage.astrale=JSON.stringify([fav,cart])}catch{}
  $('#nf').textContent=fav.length||''
  $('#nb').textContent=Object.values(cart).reduce((a,b)=>a+b,0)||''
- $('.grid').innerHTML=products.slice(0,4).map(([name,scent,price],i)=>`<article><button onclick="detail(${i})">${photo(i)}<strong>${name}</strong><p>${scent}</p>${euro(price)}</button><button aria-label="Favori ${name}" aria-pressed="${fav.includes(i)}" class="heart ${fav.includes(i)?'liked':''}" onclick="toggleFav(${i})"><svg><use href="#heart"/></svg></button></article>`).join('')
+ $('.grid').innerHTML=homeColors.map(i=>{const [name,scent,price]=products[i];return `<article><button onclick="detail(${i})">${photo(i)}<strong>${name}</strong><p>${scent}</p>${euro(price)}</button><button aria-label="Favori ${name}" aria-pressed="${fav.includes(i)}" class="heart ${fav.includes(i)?'liked':''}" onclick="toggleFav(${i})"><svg><use href="#heart"/></svg></button>${colorStrip(i,'home')}</article>`}).join('')
 }
 render()
 function panel(title,html,confirmation=false){
@@ -55,7 +64,7 @@ function updateCart(i,n){
 function change(i,n){updateCart(i,n);basket()}
 function basket(){
  let total=0
- const rows=all.filter(i=>cart[i]).map(i=>{
+ const rows=skus.filter(i=>cart[i]).map(i=>{
  total+=products[i][2]*cart[i]
  return row(i,`<button aria-label="Diminuer" onclick="change(${i},-1)">−</button>${cart[i]}<button aria-label="Augmenter" onclick="change(${i},1)">+</button>`)
  }).join('')
@@ -236,11 +245,15 @@ const guides=[
  'Bougie se traduit par « vela ». Une bougie parfumée se dit « vela aromática ».'
 ]
 Object.assign(matches,{'bougie citronnelle':[5],'bougie monoi':[12],'bougie gourmande':[1,4,11,15],'bougie blanche':[1,6,12,15],'bougie verte':[3,10],'bougie noire':[8],'bougie rouge':[4,16],'bougie orange':[7,14],'bougie noel':[4,3,16]})
+for(const title of ['bougie blanche','bougie rouge','bougie rose','bougie verte','bougie orange','bougie noire']){
+ const color=colors[matches[title][0]]
+ matches[title]=skus.filter(i=>colors[i]===color)
+}
 function route(){
  closeMenu()
  const social=$('#social')
  if($('#catalog').contains(social))$('#homeSocial').after(social)
- const productIndex=all.find(i=>productPath(i)===location.hash)
+ const productIndex=skus.find(i=>productPath(i)===location.hash)
  if(productIndex!==undefined){showProduct(productIndex);return}
  $('#catalog').classList.remove('productPage')
  const title=routes.get(location.hash)
@@ -399,7 +412,7 @@ function addToCart(i,quantity=1){
  updateCart(i,quantity)
  const [name,scent,price]=products[i]
  const count=Object.values(cart).reduce((sum,n)=>sum+n,0)
- const suggestions=all.filter(j=>!cart[j]).sort((a,b)=>
+ const suggestions=all.filter(j=>!optionsFor(j).some(k=>cart[k])).sort((a,b)=>
   Number(families[b]===families[i])-Number(families[a]===families[i])
  ).slice(0,5)
  const extras=suggestions.map(j=>{
