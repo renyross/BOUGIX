@@ -1,0 +1,111 @@
+.shopping .hero{background:white!important;color:#30251e;height:auto;border-bottom:1px solid #eee9e4}
+.shopping .hero :is(.arrow,.copy,.dots),.shopping .hero:before{display:none}
+.shopping nav{text-shadow:none}
+.shopping form{background:#f6f5f2}
+.shopping .actions b{background:#30251e;color:white}
+#catalog{padding:30px 6.5% 60px;max-width:1800px;margin:auto;color:#292522;font-size:14px}
+.crumb{color:#706960;font-size:13px;word-spacing:3px}
+#catalog h1{font-weight:600;font-size:clamp(28px,2.4vw,42px);margin:24px 0 16px}
+.pills,.tools,.sorting,.pills a,.tools button,.sorting label,#under{display:flex;align-items:center;gap:12px}
+.pills,.tools{overflow:auto;white-space:nowrap;position:relative;padding-bottom:8px;scrollbar-width:thin}
+.pills a{flex-shrink:0;border-radius:40px;padding:7px 20px 7px 8px;background:#f7f5f2;border:1px solid transparent;font-weight:500}
+.pills .photo{width:42px;border-radius:50%;margin:0}
+.pills a[aria-current],.pills a:hover{border-color:#392d25}
+.tools{margin-top:22px}
+.tools button,.buy{border:1px solid #cdc8c3;border-radius:28px;padding:10px 18px;font-weight:500;justify-content:center}
+.tools button[aria-pressed=true],.buy:hover,.tools button:hover{background:#31251e;color:white}
+.tools svg{width:18px;height:18px}
+.sorting{margin:18px 0 28px;gap:28px}
+#under{margin-right:auto}
+#under:before{content:'';width:36px;height:20px;border-radius:16px;background:radial-gradient(circle at 10px,white 6px,transparent 7px),#cbc7c4}
+#under[aria-pressed=true]:before{background:radial-gradient(circle at 26px,white 6px,transparent 7px),#39291e}
+.sorting select{border:0;background:white;font:inherit;font-weight:600;color:inherit}
+#results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 1.6vw}
+:is(#results,#recentCards) article{display:flex;flex-direction:column}
+.inspect{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1}
+.inspect .photo{width:100%;margin-bottom:10px}
+.inspect strong{font-size:17px}
+.inspect small,.inspect span:not(.photo){color:#695f57}
+.inspect em{font-style:normal;font-weight:600;font-size:16px;margin:9px 0 16px}
+.peek,:is(#results,#recentCards) .heart{position:absolute;background:white;width:35px;height:35px;border-radius:50%;top:10px;right:10px;display:grid;place-items:center}
+:is(#results,#recentCards) .heart{right:52px}
+.peek svg,:is(#results,#recentCards) .heart svg{width:18px}
+.buy{border-radius:4px;padding:12px 0}
+#more{max-width:260px;margin:44px auto;text-align:center}
+#more progress{display:block;width:100%;height:6px;accent-color:#30251e}
+.empty{grid-column:1/-1;padding:40px;background:#faf7f3}
+.choices{border:0;border-top:1px solid #ded5ca;padding:10px 0;margin:18px 0}
+.choices legend{font-weight:600;padding-right:10px}
+.choices label{display:flex;align-items:center;gap:10px;padding:6px;cursor:pointer}
+.choices input{width:18px;height:18px;accent-color:#30251e;outline:revert}
+.clearFilters{display:block;margin:20px auto;text-decoration:underline}
+@media(max-width:900px){
+#results{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+#catalog{padding:22px 4%;font-size:13px}
+.sorting{flex-wrap:wrap;gap:12px;font-size:12px}
+.sorting label{margin-left:auto}
+.tools{margin-top:10px}
+.tools button{padding:8px 12px}
+.pills a{gap:7px;padding-right:14px}
+.pills .photo{width:32px}
+.inspect strong{font-size:15px}
+.peek,:is(#results,#recentCards) .heart{width:28px;height:28px;top:6px;right:6px}
+:is(#results,#recentCards) .heart{right:39px}
+.buy{font-size:12px}
+}
+@media(max-width:800px){.shopping .hero{height:122px}}
+#collectionEnd{padding-top:32px}
+.recent{background:#f8f6f3;box-shadow:0 0 0 100vmax #f8f6f3;clip-path:inset(0 -100vmax);padding:clamp(34px,5vw,86px) 2% 20px}
+.recentHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.recentHead h2{margin:0;font-size:clamp(20px,1.55vw,28px);font-weight:600}
+.recentHead button{text-decoration:underline;text-underline-offset:3px;font-size:13px}
+#recentCards{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);overflow-x:auto;gap:12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+#recentCards article{background:white;padding:8px;scroll-snap-align:start}
+#recentCards :is(.peek,.heart){top:16px}
+#recentCards .peek{right:16px}
+#recentCards .heart{right:58px}
+.discover{padding:clamp(36px,4vw,70px) 2% 0;line-height:1.65;color:#393634;font-size:clamp(14px,1.04vw,18px)}
+.discover h2{font-size:clamp(18px,1.35vw,24px);font-weight:400;margin:2.2em 0 .65em}
+.discover p{margin:0 0 2em}
+.discover a,.discover strong{font-weight:600;font-size:inherit}
+.discover a:hover{text-decoration:underline}
+@media(max-width:900px){
+ #recentCards{grid-auto-columns:calc((100% - 10px)/2);gap:10px}
+ #recentCards article{padding:5px}
+ #recentCards :is(.peek,.heart){top:10px}
+ #recentCards .peek{right:10px}
+ #recentCards .heart{right:43px}
+ .recent,.discover{padding-inline:0}
+ .recentHead h2{font-size:17px}
+ .recentHead button{font-size:11px;text-align:right}
+}
+
+html:has(dialog.confirmation[open]){overflow:hidden}
+dialog.confirmation{width:min(610px,100%);height:100dvh;padding:0;overflow:hidden;background:white;color:#292929}
+.confirmation .close{position:absolute;top:17px;right:15px;width:44px;height:44px;font:300 35px/1 var(--font);float:none}
+.confirmation .close:focus:not(:focus-visible){outline:none}
+.confirmation #content{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.confirmation #content h2{margin:0;padding:28px 64px 26px 20px;font-size:21px;font-weight:500;letter-spacing:0}
+.addedBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 20px;scrollbar-width:thin}
+.addedNotice,.addedBody h3{display:flex;align-items:center;font-size:16px;font-weight:500;gap:10px;margin:0 0 18px}
+.addedNotice svg{width:20px;flex-shrink:0;stroke-width:2}
+.addedBody h3{margin:26px 0 10px}
+.addedItem,.extraInfo{display:flex;width:100%;align-items:flex-start;text-align:left;gap:16px;line-height:1.65;font-size:14px;font-weight:300}
+.addedBody .photo{width:29%;margin:0;flex-shrink:0}
+.addedBody strong{font-size:inherit;font-weight:500;display:block}
+.extra{display:flex;gap:10px;align-items:flex-start;padding:18px 0}
+.extra+.extra{border-top:1px solid #e1ddd8}
+.extraInfo .photo{width:19%}
+.bagPlus{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#f8f6f3}
+.bagPlus svg{width:20px}
+.addedActions{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:22px 22px max(22px,env(safe-area-inset-bottom));border-top:1px solid #e1ddd8}
+.addedActions button{background:#f8f6f3;min-height:48px;padding:9px;border-radius:4px;font-size:15px}
+.addedActions button:last-child{background:#292929;color:white}
+@media(max-width:500px){
+ .addedBody{padding-inline:14px}
+ .addedItem,.extraInfo{gap:10px;font-size:13px}
+ .addedNotice,.addedBody h3{font-size:14px}
+ .extraInfo .photo{width:25%}
+ .addedActions{padding:14px 12px max(14px,env(safe-area-inset-bottom))}
+ .addedActions button{font-size:13px;padding:8px 4px}
+}

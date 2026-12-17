@@ -1,0 +1,106 @@
+#catalog.productPage{max-width:1510px;padding:12px 5% 48px;line-height:1.55}
+.productTop,#description{display:grid;grid-template-columns:1.05fr 1fr;gap:4%;align-items:start}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;position:relative}
+.shot{display:block;overflow:hidden;aspect-ratio:1;width:100%;cursor:zoom-in}
+.shot img,.shot .photo{width:100%;height:100%;display:block;margin:0}
+.view0,.view3{grid-column:span 2}
+.view1 .photo{transform:scale(1.95);transform-origin:50% 20%}
+.view2 .photo{transform:scale(2);transform-origin:68% 88%}
+.similar{position:absolute;right:16px;top:16px;background:#fffcf8ed;border-radius:4px;padding:10px 15px;font-size:12px}
+.purchase{padding:5px 2% 0 0;position:sticky;top:12px;min-width:0}
+.purchase .crumb{margin-bottom:24px}
+#catalog .purchase h1{font-size:clamp(28px,2.2vw,36px);margin:0 40px 5px 0}
+.purchase h2{font-size:18px;margin:0}
+.purchase p{margin:8px 0;color:#5d554e}
+.purchase strong,.pairings strong{font-size:14px;font-weight:600}
+.saveProduct{float:right;padding:4px}
+.jump,.order,.swatches{display:flex;align-items:center;gap:9px}
+.jump{margin:17px 0 24px;font-size:13px;flex-wrap:wrap}
+.jump button+button{border-left:1px solid #c9bfb7;padding-left:9px}
+.jump button:hover,.shipLink{text-decoration:underline;text-underline-offset:3px}
+.unitPrice{font-size:26px;font-weight:600;margin-bottom:26px}
+.swatches a{border:1px solid transparent;padding:3px;width:min(15%,64px)}
+.swatches a[aria-current],.swatches a:hover{border-color:#382e25}
+.swatches .photo{width:100%;margin:0}
+.purchase .delivery{margin:24px 0 4px;color:#31271f;font-weight:500}
+.shipLink{font-size:13px}
+.order{margin:22px 0 10px}
+.order select,.compareScent,.order .dark{height:48px;border-radius:3px;margin:0}
+.order select,.compareScent{font:inherit;background:white;border:1px solid #aea69f;padding:0 12px;color:inherit}
+.compareScent{width:100%}
+#questions{margin:52px 0 24px}
+#questions h2{margin-bottom:16px;font-weight:600}
+.productPage summary{font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.5}
+.productPage summary:after{content:'+';font-size:18px}
+.productPage details[open] summary{margin-bottom:12px}
+.productPage details[open] summary:after{content:'−'}
+#questions details{border:1px solid #e0dad6;border-radius:5px;padding:9px 14px;margin-bottom:8px}
+#description{padding:36px 3%;background:#f8f6f3;margin:55px 0 0;line-height:1.75}
+#description h2,.productPage>h2,.reviewNote h2,.giftPanel h2{font-size:22px;font-weight:600;margin:0 0 16px}
+#description details{padding:16px 0}
+.productPage>h2,.reviewNote,.giftPanel{margin-top:52px}
+.pairings{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.reviewNote{border-block:1px solid #eee6df;padding:28px 0}
+.relatedPills a{padding:10px 18px}
+.giftPanel{padding:32px;background:url(campagne0.jpg) center/cover;margin-bottom:40px}
+.giftPanel>div{max-width:370px;background:white;padding:28px;text-align:center}
+dialog:has(.shot){width:min(90vw,850px);height:fit-content;margin:auto}
+@media(max-width:850px){
+.productTop,#description{display:block}
+.purchase{position:static;padding:18px 0 0}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.shot{flex:0 0 91%;scroll-snap-align:start}
+.similar{display:none}
+.pairings{display:flex;overflow:auto}
+.pairings a{flex:0 0 42%}
+.giftPanel{padding:90px 16px 16px;background-position:80% center}
+.giftPanel>div{padding:16px}
+.order .dark{padding:0 6px}
+#description{padding:24px 18px;margin-top:30px}
+#questions{margin-top:30px}
+.productPage>h2,.reviewNote,.giftPanel{margin-top:32px}
+.jump{font-size:12px}
+}
+#reviews{padding:48px 0;color:#171614;font-size:13px}
+#reviews h2{font-size:24px;font-weight:700;margin-bottom:32px}
+.reviewIntro,.reviewMeta,.reviewSort,.score,.scale,.vote,.vote button,.reviewSearch{display:flex;align-items:center;gap:12px}
+.reviewIntro,.reviewMeta{justify-content:space-between}
+.reviewIntro{align-items:flex-start;border-bottom:1px solid #e6e5e3;padding-bottom:32px;flex-wrap:wrap;gap:26px}
+.reviewIntro>div:first-child{width:min(100%,360px)}
+.score{font-size:38px;line-height:1.2;font-weight:600}
+.ratingStars{font:23px/1 var(--font);letter-spacing:1px;background:linear-gradient(90deg,#ff9500 var(--score),#e7e5e2 var(--score));background-clip:text;color:transparent}
+.demoNote,.reviewBy small{color:#865225;font-weight:500}
+.reviewIntro h3,.reviewSort button,.moreReviews{text-transform:uppercase;font-size:11px;font-weight:600}
+.reviewIntro h3{margin:28px 0 10px}
+.scale{font-size:12px;margin:6px 0;color:#555}
+.scale span{flex:1;background:#eee;height:5px;border-radius:4px;overflow:hidden}
+.scale i{display:block;height:100%;background:#191816}
+.reviewSort{gap:9px;flex-wrap:wrap}
+.reviewSort button,.moreReviews{border:1px solid #d5d4d2;padding:9px 16px;border-radius:30px}
+.reviewSort button[aria-pressed=true],.moreReviews{background:#151412;color:white;border-color:#151412}
+.reviewSearch{margin-top:42px;width:min(100%,310px);border:1px solid #dedede;padding:0 12px;border-radius:3px}
+.reviewSearch:focus-within{outline:2px solid #a87d45}
+.reviewSearch svg{width:17px;color:#777}
+.reviewSearch input{font-size:13px;height:40px}
+.reviewEntry{display:grid;grid-template-columns:24% 1fr;gap:12px;border-bottom:1px solid #e6e5e3;padding:42px 0}
+.reviewBy>*{display:block}
+.reviewBy strong{font-size:15px;font-weight:600}
+.reviewBy small{margin:5px 0 12px}
+.reviewBy span,.reviewMeta span:last-child,.vote{font-size:12px;color:#666}
+.reviewEntry h4{font-size:17px;margin:14px 0 8px;font-weight:600}
+.reviewEntry p{margin:0 0 16px;line-height:1.75}
+.vote button{gap:5px;color:#222;min-height:32px}
+.vote button[aria-pressed=true]{color:#a45c06;font-weight:700}
+.vote svg{width:16px}
+.vote button:last-child svg{transform:rotate(180deg)}
+.moreReviews:not([hidden]){display:block;margin:40px auto 0;padding:12px 30px}
+@media(max-width:720px){
+.reviewEntry{grid-template-columns:1fr;padding:26px 0}
+.reviewBy small{display:inline;margin-left:10px}
+.reviewBy strong{display:inline}
+.reviewSort button{font-size:10px;padding:8px 10px}
+.reviewSearch{margin-top:22px;width:100%}
+.vote{gap:8px;flex-wrap:wrap}
+#reviews{padding:30px 0}
+}
+.productPage #social{padding:clamp(36px,5vw,76px) 0 0}
